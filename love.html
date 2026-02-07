@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinnum Vithaiyil 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI,sans-serif;
+    overflow:hidden;
+}
+
+.box{
+    background:rgba(255,255,255,0.95);
+    padding:25px;
+    width:330px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:#ff4d6d;
+}
+
+#typing{
+    color:#444;
+    line-height:1.7;
+    font-size:16px;
+    min-height:160px;
+}
+
+.volume{
+    margin-top:15px;
+}
+
+input[type=range]{
+    width:100%;
+}
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-600px);opacity:0}
+}
+</style>
+</head>
+
+<body onclick="startAll()">
+
+<div class="box">
+    <h2>🎵 Vinnum Vithaiyil</h2>
+
+    <div id="typing"></div>
+
+    <div class="volume">
+        🔊 Volume  
+        <input type="range" min="0" max="1" step="0.01" value="0.5" onchange="setVolume(this.value)">
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="vin.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = `விண்ணும் விதையில்  
+பூக்கும் கனவுகள் நீ 💖  
+
+உன் சிரிப்பு தான்  
+என் உலகத்தின் இசை 🎶  
+
+Kayalvizhi…  
+நீயே என் Teddy 🧸🥰`;
+
+let i = 0;
+const speed = 70;
+const typingDiv = document.getElementById("typing");
+const music = document.getElementById("bgMusic");
+
+function typeEffect(){
+    if(i < text.length){
+        typingDiv.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+        i++;
+        setTimeout(typeEffect, speed);
+    }
+}
+
+function startAll(){
+    music.play();
+    if(i === 0) typeEffect();
+}
+
+function setVolume(val){
+    music.volume = val;
+}
+
+// floating hearts
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*window.innerWidth+"px";
+    h.style.bottom="0px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+},700);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Day 🧸</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffb6c1,#ffe4e1);
+    font-family:Segoe UI,sans-serif;
+}
+
+.card{
+    background:rgba(255,255,255,0.9);
+    width:320px;
+    padding:25px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    animation:zoom 1s;
+}
+
+@keyframes zoom{
+    from{transform:scale(0)}
+    to{transform:scale(1)}
+}
+
+.teddy{
+    font-size:90px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+.name{
+    font-size:20px;
+    color:#e63950;
+    margin-bottom:10px;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#e63950;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="teddy">🧸</div>
+    <h1>Happy Teddy Day</h1>
+    <div class="name">Kayalvizhi 💖</div>
+    <p>
+        இந்த Teddy உனக்காக மட்டும் 🥰  
+        என் அன்பு முழுவதும் இதில் தான் 🤗
+    </p>
+
+    <button onclick="goNext()">Satieee Click Me 💝</button>
+</div>
+
+<script>
+function goNext(){
+    window.location.href="love.html";
+}
+</script>
+
+</body>
+</html>
